@@ -1,0 +1,14 @@
+// .editor {
+//     height: 280px;
+// }
+
+.full-card {
+  width: 100%;
+}
+
+.chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* Adjust the gap between chips as needed */
+}

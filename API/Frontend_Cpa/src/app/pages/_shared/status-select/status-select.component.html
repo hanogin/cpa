@@ -1,0 +1,24 @@
+<div class="table-status-container" *ngIf="!disabled">
+    <span *ngIf="statusId" class="status-dot" [ngClass]="getStatusClass(statusId, statusList)"></span>
+    <div *ngIf="!statusId" class="table-status-container clickable" (click)="openSelect()">
+        <span class="status-select-text">בחר</span>
+        <mat-icon class="custom-icon" svgIcon="chevron-down" [ngClass]="{'rotate': selectRef.panelOpen}"></mat-icon>
+    </div>
+    <mat-select #selectRef="matSelect" class="status-picker" panelClass="custom-scroll-select-panel"
+        [ngClass]="statusId ? 'no-arrow-picker' : 'empty-picker'" [(value)]="statusId" [disabled]="disabled"
+        (selectionChange)="onStatusChange($event.value)">
+        <div class="select-options-wrapper">
+            <div class="dropdown-select-divider"></div>
+            <mat-option *ngIf="showNone" class="select-option-color" [value]>ללא</mat-option>
+            <mat-option class="select-option-color" *ngFor="let item of statusList" [value]="item.value"
+                [ngClass]="getStatusClass(item.value, statusList)">
+                {{item.label}}
+            </mat-option>
+        </div>
+    </mat-select>
+</div>
+<span class="disableStatus" *ngIf="disabled">
+    <span [matTooltip]="disabledToolTip">
+        אין אפשרות לדווח
+    </span>
+</span>

@@ -1,0 +1,23 @@
+<div class="container">
+    <div class="col-md-3">
+        <div class="col-md-6">
+            <div class="d-grid gap-2">
+                <button 
+                    *ngFor="let comment of commentType" 
+                    type="button" 
+                    mat-flat-button
+                    [ngStyle]="{'background-color': selectedCommentType === comment.value ? '#007bff' : '', 'color': selectedCommentType === comment.value ? '#fff' : '#000'}"
+                    (click)="onCommentTypeClick(comment)">
+                    {{ comment.label }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-10">
+        <!-- List of comments will be displayed here -->
+        <ul>
+            <li *ngFor="let comment of comments">{{ comment }}</li>
+        </ul>
+    </div>
+</div>

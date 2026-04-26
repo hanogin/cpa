@@ -1,0 +1,35 @@
+.custom-checkbox {
+  white-space: nowrap;
+
+  .mat-mdc-form-field-infix {
+    width: unset !important;
+  }
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+.filter-pane {
+  margin-bottom: 30px;
+}
+
+::ng-deep .rounded-sum .mat-mdc-input-element {
+  border-radius: 100px;
+  border: 1px solid;
+  width: 100px;
+  height: 30px !important;
+  padding-right: 10px;
+
+}
+
+::ng-deep .long-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}

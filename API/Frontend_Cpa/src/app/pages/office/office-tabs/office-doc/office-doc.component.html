@@ -1,0 +1,57 @@
+<h3>קבצים</h3>
+
+
+<form (ngSubmit)="onUpload()" #fileForm="ngForm">
+    <div class="row">
+
+        <div class="col-3">
+            <mat-form-field appearance="outline">
+                <mat-label *ngIf="file; else newFile">{{file.name}}</mat-label>
+                <ng-template #newFile>
+                    <mat-label>בחירת קובץ</mat-label>
+                </ng-template>
+                <input matInput disabled>
+                <button type="button" style="cursor: pointer;" mat-icon-button matSuffix (click)="fileInput.click()">
+                    <mat-icon>attach_file</mat-icon>
+                </button>
+
+                <button type="button" style="cursor: pointer;" mat-icon-button matSuffix (click)="resetSelectedFile()">
+                    <mat-icon>clear</mat-icon>
+                </button>
+                <input hidden (change)="onChange($event)" #fileInput type="file" id="file" required>
+            </mat-form-field>
+        </div>
+        <!-- {{file.item(0).name}} -->
+        <div class="col-2">
+            <mat-form-field appearance="outline">
+                <mat-label>הערה</mat-label>
+                <input id="fileComment" matInput placeholder="הערה" [(ngModel)]="formModel.comment" name="comment">
+            </mat-form-field>
+        </div>
+        <div class="col-1">
+            <button type="submit" mat-button [disabled]="fileForm.invalid || file == null ">שמירה</button>
+        </div>
+    </div>
+</form>
+
+
+<div class="row">
+    <div class="col-8">
+
+        <mtx-grid [data]="clientFilesName" [columns]="clientFilesNameColumn" [multiSelectionWithClick]="false"
+            [pageSize]="10" [cellTemplate]="{
+        index:indexTpl,
+        createDate:createDateTpl
+        }" [cellSelectable]="false">
+        </mtx-grid>
+
+        <ng-template #indexTpl let-row let-index="index" let-col="colDef">
+            {{index + 1}}
+        </ng-template>
+
+        <ng-template #createDateTpl let-row let-index="index" let-col="colDef">
+            {{row.createDate | date: 'dd-MM-yyyy' }}
+        </ng-template>
+
+    </div>
+</div>

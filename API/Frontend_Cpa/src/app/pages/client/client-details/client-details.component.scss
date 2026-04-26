@@ -1,0 +1,114 @@
+.example-full-width {
+  width: 100%;
+}
+
+:host ::ng-deep .mtx-grid {
+  width: 600px;
+}
+
+
+.customSnack {
+  position: absolute !important;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+::ng-deep .col-custom-5 {
+  width: 20%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (max-width: 1200px) {
+  ::ng-deep .col-custom-5 {
+    width: 25%;
+    /* 4 columns on smaller screens */
+  }
+}
+
+@media (max-width: 992px) {
+  ::ng-deep .col-custom-5 {
+    width: 33.33%;
+    /* 3 columns on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  ::ng-deep .col-custom-5 {
+    width: 50%;
+    /* 2 columns on mobile */
+  }
+}
+
+@media (max-width: 576px) {
+  ::ng-deep .col-custom-5 {
+    width: 100%;
+    /* Full width on small screens */
+  }
+}
+
+
+::ng-deep .custom-checkbox {
+  white-space: nowrap;
+
+  .mat-mdc-form-field-infix {
+    width: unset !important;
+  }
+}
+
+::ng-deep .flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-header {
+  font-size: 20px;
+  font-weight: bold;
+  padding-right: 16px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+
+$large-size-button: 30px;
+$large-size-icon: 30px;
+
+button[mat-icon-button] {
+  &.close-button {
+    width: $large-size-button;
+    height: $large-size-button;
+    padding: 0;
+    display: flex;
+    margin-top: -10px;
+    align-items: center;
+    justify-content: center;
+
+    .mat-icon {
+      width: $large-size-icon;
+      height: $large-size-icon;
+      font-size: $large-size-icon;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    ::ng-deep svg {
+      width: $large-size-icon !important;
+      height: $large-size-icon !important;
+    }
+  }
+}
+
+.modal-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--primary-color);
+  flex-grow: 1;
+  font-family: unset;
+}

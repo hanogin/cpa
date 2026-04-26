@@ -1,0 +1,70 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-content {
+  text-align: center;
+  z-index: 1;
+}
+
+.logo {
+  width: 330px;
+  height: 172px;
+  margin-bottom: 20px;
+}
+
+.login-title {
+  font-size: 30px;
+  font-weight: bold;
+  font-family: unset;
+  margin-bottom: 20px;
+}
+
+.button-container {
+  margin-top: 20px;
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+mat-card {
+  border: none;
+  box-shadow: none;
+  width: 541px;
+  background-color: transparent !important;
+}
+
+@media (max-width: 768px) {
+  mat-card {
+    width: 100%;
+  }
+
+  .half-smile-logo img {
+    width: auto;
+    height: 50%
+  }
+
+  .half-smile-logo {
+    top: 50%;
+  }
+}
+
+.half-smile-logo {
+  position: absolute;
+  bottom: 5vh;
+  left: 0vw;
+  z-index: 0;
+}
+
+.half-smile-logo img {
+  width: 45vw;
+  height: 27vw;
+}

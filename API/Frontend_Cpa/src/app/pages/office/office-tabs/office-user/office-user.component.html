@@ -1,0 +1,7 @@
+<div class="row">
+    <div class="col-6">
+        <button mat-button (click)="addEditContact(null)">הוספת משתמש</button>
+    </div>
+</div>
+<mtx-grid [data]="contacts" [columns]="columns" [pageSize]="20" [loading]="loading" [cellSelectable]="false">
+</mtx-grid>

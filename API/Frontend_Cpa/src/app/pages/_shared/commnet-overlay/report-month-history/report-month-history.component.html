@@ -1,0 +1,14 @@
+<mtx-grid [data]="filteredDataTable" [showToolbar]="true" [toolbarTemplate]="toolbarTpl" [columns]="columns"
+    [pageSize]="20" [loading]="loading" [cellSelectable]="false" [showColumnMenuButton]="false" [cellTemplate]="{
+    createdAt:createdAtTpl
+    }">
+</mtx-grid>
+
+<ng-template #toolbarTpl>
+    <input style="width: 260px;" matInput [(ngModel)]="search" name="allSearch" placeholder="חיפוש"
+        (ngModelChange)="onSearch()">
+</ng-template>
+
+<ng-template #createdAtTpl let-row let-index="index" let-col="colDef">
+    {{row.createdAt | date: 'HH:mm dd-MM-yyyy' }}
+</ng-template>

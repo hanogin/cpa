@@ -1,0 +1,137 @@
+<div class="row">
+  <h2 class="header-title">נוכחות לעובד</h2>
+</div>
+
+
+<div class="row">
+  <div class="col-6 col-md-3">
+    <mat-form-field class="custom-picker attendance-select-field">
+
+      <mtx-select [items]="users" bindLabel="label" bindValue="value" [disabled]="currUser.userRoleId !== userRole.Manager"
+        [(ngModel)]="form.selectedClient" [required]="true" (change)="onUserSelectionChange()">
+        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+          <div class="dropdown-divider"></div>
+          <div class="options-wrapper">
+            <div>{{item.label}}</div>
+          </div>
+        </ng-template>
+      </mtx-select>
+
+
+    </mat-form-field>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <mat-form-field class="custom-date-picker">
+      <input matInput [matDatepicker]="picker" [(ngModel)]="form.date" [required]="true"
+        [disabled]="currUser.userRoleId !== userRole.Manager">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div class="col-auto" *ngIf="currUser?.userRoleId === userRole.Manager">
+    <button mat-raised-button color="primary" (click)="exportToExcel()" [disabled]="isExporting">
+      <mat-icon *ngIf="!isExporting">download</mat-icon>
+      <mat-spinner *ngIf="isExporting" diameter="20" style="display: inline-block; vertical-align: middle;"></mat-spinner>
+      <span style="margin-right: 8px;">{{ isExporting ? 'מייצא...' : 'ייצוא לאקסל' }}</span>
+    </button>
+  </div>
+
+</div>
+
+<mat-card class="attendance-card">
+  <mat-card-content>
+    <div class="row-container">
+      <div>
+        <form [formGroup]="formAddAttendence">
+          <formly-form [options]="addAttendenceFormOptions" [form]="formAddAttendence" [model]="modelAddAttendenceForm"
+            [fields]="addAttendenceFormfields">
+          </formly-form>
+        </form>
+      </div>
+      <div class="container-item">
+        <button class="attendance-button" mat-icon-button [disabled]="isReqFinish"
+          [disabled]="formAddAttendence.invalid" (click)="startEndAttendence()">
+          <mat-icon [svgIcon]="isActiveAttendence? 'stop' : 'play'"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+
+<div class="row align-items-center" style="margin-bottom: 20px; margin-top: 20px;">
+  <div class="col-6">
+    <mat-form-field class="search-bar-style">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput name="allSearch" placeholder="חפש">
+    </mat-form-field>
+  </div>
+  <div class="col d-flex justify-content-end align-items-center">
+    <mat-paginator class="topPagePane" [length]="data?.length" [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"></mat-paginator>
+    <button mat-button class="secondary-button icon-button" (click)="toggleFilterRow()">
+      <mat-icon svgIcon="list"></mat-icon>
+      <span>סינון</span>
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div *ngIf="displayFilterRow" class="filter-pane">
+
+      <div class="row">
+        <div class="col-md-2">
+          <mat-form-field class="custom-date-picker">
+            <mat-label>תאריך התחלה</mat-label>
+            <input matInput [matDatepicker]="pickerStart" [(ngModel)]="searchByDate.fromDate">
+            <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+            <mat-datepicker #pickerStart></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-md-2">
+          <mat-form-field class="custom-date-picker">
+            <mat-label>תאריך סיום</mat-label>
+            <input matInput [matDatepicker]="pickerEnd" [(ngModel)]="searchByDate.toDate">
+            <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+            <mat-datepicker #pickerEnd></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col d-flex justify-content-end align-items-center">
+          <button mat-button (click)="getAttendance()" class="primary-button" style="margin-right: 10px;">שמירה</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- table -->
+<mtx-grid class="hidePagination" [data]="paginatedData" [columns]="columns" [pageSize]="pageSize" [loading]="loading"
+  [cellTemplate]="{'isManuallyUpdated': manualUpdateTpl}" [summaryTemplate]="{'hourSum': hourSumTpl, 'date': dateSummaryTpl}"
+  [showSummary]="true" [cellSelectable]="false">
+</mtx-grid>
+
+
+<ng-template #hourSumTpl let-row let-index="index" let-col="colDef">
+  {{ hourSum }}
+  <p style="margin: 0; font-size: 12px; color: #666;">{{ convertTimeToDecimal(hourSum) }}</p>
+</ng-template>
+
+<ng-template #manualUpdateTpl let-row let-index="index" let-col="colDef">
+  {{row.isManuallyUpdated ? 'כן':'לא'}}
+</ng-template>
+
+<ng-template #dateSummaryTpl let-row let-index="index" let-col="colDef">
+  <ng-container *ngIf="row && row.date; else summaryContent">
+    {{ row.date }}
+  </ng-container>
+  <ng-template #summaryContent>
+    ימי עבודה: {{ workDaysInMonth }} בפועל: {{ actualWorkDays }}
+  </ng-template>
+</ng-template>
+

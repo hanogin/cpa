@@ -1,0 +1,25 @@
+<div class="modal-header" *ngIf="!currClient">
+  <h2 class="modal-title">הוספת לקוח חדש</h2>
+  <button class="close-button" type="button" mat-icon-button (click)="closeModal()">
+    <mat-icon svgIcon="cancel"></mat-icon>
+  </button>
+</div>
+
+<div class="row" style="margin-bottom: 20px;">
+  <div class="col">
+    <label class="section-header">פרטים אישיים</label>
+  </div>
+</div>
+
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <formly-form [options]="options" [form]="form" [model]="model" [fields]="fields">
+  </formly-form>
+
+  <div class="col d-flex justify-content-end align-items-center" style="padding-left: 16px;
+    padding-right: 16px; margin-top: -10px;">
+    <button mat-button type="submit" class="approve-button" [disabled]="form.invalid" style="min-width: 100px;">
+      {{currClient ? ' עדכון פרטי לקוח': 'הוספה'}}
+    </button>
+  </div>
+</form>

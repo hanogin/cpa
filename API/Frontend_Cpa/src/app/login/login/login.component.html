@@ -1,0 +1,42 @@
+<div class="login-container">
+    <div class="login-content">
+        <img src="../../../../../assets/main-logo.png" alt="Logo" class="logo" />
+
+        <h2 class="login-title">התחברות</h2>
+
+        <mat-card>
+            <mat-card-content>
+                <form [formGroup]="form" (ngSubmit)="submit()">
+                    <p>
+                        <mat-form-field class="rounded-input" appearance="fill">
+                            <mat-label>דואר אלקטרוני</mat-label>
+                            <input matInput formControlName="email" />
+                        </mat-form-field>
+                    </p>
+
+                    <p>
+                        <mat-form-field class="rounded-input" appearance="fill">
+                            <mat-label>סיסמה</mat-label>
+                            <input type="password" matInput formControlName="password" />
+                        </mat-form-field>
+                    </p>
+
+                    <p *ngIf="error" class="error">
+                        שם משתמש או סיסמה אינם תקינים / שרת לא זמין
+                    </p>
+
+                    <div class="button-container">
+                        <button mat-button type="submit" class="approve-button" [loading]="loading"
+                            [disabled]="loading || form.invalid" style="width: 160px;">
+                            חברו אותי
+                        </button>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div class="half-smile-logo">
+    <img src="../../../../../assets/half-logo.png" alt="Half Smile Logo">
+</div>

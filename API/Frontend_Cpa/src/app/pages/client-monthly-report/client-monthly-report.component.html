@@ -1,0 +1,261 @@
+<div class="row">
+    <h2 class="header-title">בחירת חודש דיווח</h2>
+</div>
+<div class="row">
+    <div class="col-4 mb-4">
+        <mat-form-field class="custom-date-picker">
+            <input matInput id="startDate" [matDatepicker]="reportMonth" [(ngModel)]="reportMonthDate">
+            <mat-datepicker-toggle matSuffix [for]="reportMonth"></mat-datepicker-toggle>
+            <mat-datepicker #reportMonth startView="year" (monthSelected)="closeDatePicker(reportMonth, $event)">
+            </mat-datepicker>
+        </mat-form-field>
+    </div>
+</div>
+
+<div class="primary-divider section-divider"></div>
+
+<!-- filter button - group-->
+<div class="flex-container">
+    <div class="custom-checkbox">
+        <mat-checkbox [checked]="selectedColumn.includes('1')"
+            (change)="onCheckboxChange($event, '1')">שכר</mat-checkbox>
+    </div>
+    <div class="custom-checkbox">
+        <mat-checkbox [checked]="selectedColumn.includes('4')"
+            (change)="onCheckboxChange($event, '4')">מע"מ</mat-checkbox>
+    </div>
+    <div class="custom-checkbox">
+        <mat-checkbox [checked]="selectedColumn.includes('2')" (change)="onCheckboxChange($event, '2')">התאמות
+            כרטיסים</mat-checkbox>
+    </div>
+    <div class="custom-checkbox">
+        <mat-checkbox [checked]="selectedColumn.includes('3')" (change)="onCheckboxChange($event, '3')">תשלומים
+            ושידורים</mat-checkbox>
+    </div>
+</div>
+
+
+<div class="row align-items-center" style="margin-bottom: 20px;">
+    <div class="col-6">
+        <mat-form-field class="search-bar-style">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="search" name="allSearch" placeholder="חפש לפי שם/מס הכנסה/ניכויים"
+                (ngModelChange)="onSearch()">
+        </mat-form-field>
+    </div>
+    <div class="col d-flex justify-content-end align-items-center">
+        <mat-paginator class="topPagePane" [length]="clientReport?.length" [pageSize]="pageSize"
+            [pageSizeOptions]="[10, 20, 50, 100]"></mat-paginator>
+        <button mat-button class="secondary-button icon-button" (click)="isShowForm = !isShowForm">
+            <mat-icon svgIcon="list"></mat-icon>
+            <span>סינון</span>
+        </button>
+    </div>
+</div>
+<div *ngIf="isShowForm" class="filter-pane">
+    <app-client-monthly-form (formChange)="onSearchFormSubmit($event)"></app-client-monthly-form>
+</div>
+<!-- upload excel file for maam 
+<input type="file" (change)="onFileSelected($event)" multiple accept=".xlsx" name="upload_file">-->
+
+<!-- filter button - form -->
+<!-- <div class="row" style="justify-content: left; margin-left: 5px;">
+    <button color="primary" mat-icon-button>
+        <mat-icon svgIcon="sliders"></mat-icon>
+    </button>
+    <button color="primary" mat-icon-button (click)="showFilter = !showFilter">
+        <mat-icon svgIcon="funnel"></mat-icon>
+    </button>
+</div> -->
+
+<mtx-grid class="grid-container hidePagination sticky-header" [data]="paginatedData" [columns]="reportColumn"
+    [multiSelectionWithClick]="true" [pageSize]="pageSize" [loading]="!sysTable" [disableRowClickSelection]="true"
+    [cellSelectable]="false" [cellTemplate]="{
+            action: actionTpl, 
+            comment: commentTpl,
+            sacharStatusId: sacharStatusIdTpl,
+            bituachLeumiStatusId: bituachLeumiStatusTpl,
+            nikuimStatusId: nikuimStatusTpl,
+            pensiaStatusId: pensiaStatusTpl,
+            tofes100StatusId: tofes100StatusTpl,
+            maamStatusId: maamStatusTpl,
+            mikdamotStatusId: mikdamotStatusTpl,
+            ksafimStatusId: ksafimStatusTpl,
+            hatamotBankStatusId: hatamotBankStatusTpl,
+            hatamotCartisimStatusId: hatamotCartisimStatusTpl,
+            supervisor: supervisorTpl,
+            maamAmount: maamAmountTpl,
+            pensiaAmount: pensiaAmountTpl,
+            bituhLeumiAmount: bituhLeumiAmountTpl,
+            nikuimAmount: nikuimAmountTpl,
+            mikdamotAmount: mikdamotAmountTpl,
+            }">
+</mtx-grid>
+
+
+<ng-template #actionTpl let-row let-index="index" let-col="colDef">
+    <div class="d-flex align-items-center">
+        <button mat-icon-button class="icon-color" matTooltip="עדכון פרטים"
+            [routerLink]="['/pages/client/', row.clientId, 'details']">
+            <mat-icon>edit</mat-icon>
+        </button>
+    </div>
+</ng-template>
+
+
+<ng-template #maamAmountTpl let-row let-index="index" let-col="colDef">
+    {{row?.maamAmount}}
+    <button mat-button *ngIf="row.maamAmount" (click)="maamMenuClick(row.clientMonthlyMaamReportId)"
+        [matMenuTriggerFor]="menu">מעם
+        סכומים</button>
+    <mat-menu #menu="matMenu" dir="rtl">
+        <!-- <p>
+            <strong mat-line>יתרה: </strong>
+            <span mat-line>{{currentMaamData?.balance}}</span>
+        </p> -->
+
+        <div style=" padding: 27px;">
+            <strong mat-line>עסקאות פטורות ממע"מ: </strong>
+            <span mat-line>{{currentMaamData?.iskaotPturot}}</span>
+
+            <br>
+
+            <strong mat-line>עסקאות חייבות במע"מ: </strong>
+            <span mat-line>{{currentMaamData?.iskaotChayavot}}</span>
+
+            <br>
+
+            <strong mat-line>מע"מ עסקאות מחושב: </strong>
+            <span mat-line>{{currentMaamData?.iskaotMechushav}}</span>
+
+            <br>
+
+            <strong mat-line>מע"מ תשומות לנכסים: </strong>
+            <span mat-line>{{currentMaamData?.tsumotLenechasim}}</span>
+
+            <br>
+
+            <strong mat-line>מע"מ תשומות: </strong>
+            <span mat-line>{{currentMaamData?.tsumot}}</span>
+
+            <br>
+
+            <strong mat-line>יתרה: </strong>
+            <span mat-line>{{currentMaamData?.balance}}</span>
+
+
+        </div>
+
+
+
+    </mat-menu>
+</ng-template>
+
+<ng-template #commentTpl let-row let-index="index" let-col="colDef">
+    <button mat-icon-button (click)="onShowOverLay(row.clientId)">
+        <mat-icon [ngClass]="getIconColor()" svgIcon="chat"></mat-icon>
+    </button>
+</ng-template>
+
+<ng-template #sacharStatusIdTpl let-row let-index="index" let-col="colDef">
+    <status-select [showNone]="true" [statusId]="row.sacharStatusId" [statusList]="sysTable?.sacharStatus"
+        (statusChange)="onStatusStatusChange(row, 'sacharStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #bituachLeumiStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.bituachLeumiStatusId" [statusList]="sysTable?.bituachLeumiStatus"
+        [disabled]="isDisableSelect(row, 'divuahNikuimBituachLeumiTypeId')"
+        [disabledToolTip]="getDivuachStatus(row.divuahNikuimBituachLeumiTypeId)"
+        (statusChange)="onStatusStatusChange(row, 'bituachLeumiStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #nikuimStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.nikuimStatusId" [statusList]="sysTable?.nikuimStatus"
+        [disabled]="isDisableSelect(row, 'divuahNikuimMasAchnasaTypeId')"
+        [disabledToolTip]="getDivuachStatus(row.divuahNikuimMasAchnasaTypeId)"
+        (statusChange)="onStatusStatusChange(row, 'nikuimStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #pensiaStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.pensiaStatusId" [statusList]="sysTable?.pensiaStatus"
+        (statusChange)="onStatusStatusChange(row, 'pensiaStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #tofes100StatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.tofes100StatusId" [statusList]="sysTable?.tofes100Status"
+        (statusChange)="onStatusStatusChange(row, 'tofes100StatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #maamStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.maamStatusId" [statusList]="sysTable?.maamStatus"
+        [disabled]="isDisableSelect(row, 'divuahMaamReportTypeId')"
+        [disabledToolTip]="getDivuachStatus(row.divuahMaamReportTypeId)"
+        (statusChange)="onStatusStatusChange(row, 'maamStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #mikdamotStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.mikdamotStatusId" [statusList]="sysTable?.mikdamotStatus"
+        [disabled]="isDisableSelect(row, 'divuahMikdamotTypeId')"
+        [disabledToolTip]="getDivuachStatus(row.divuahMikdamotTypeId)"
+        (statusChange)="onStatusStatusChange(row, 'mikdamotStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #ksafimStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.ksafimStatusId" [statusList]="sysTable?.ksafimStatus"
+        (statusChange)="onStatusStatusChange(row, 'ksafimStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #hatamotBankStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.hatamotBankStatusId" [statusList]="sysTable?.hatamotBankStatus"
+        (statusChange)="onStatusStatusChange(row, 'hatamotBankStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #hatamotCartisimStatusTpl let-row let-index="index" let-col="colDef">
+    <status-select [statusId]="row.hatamotCartisimStatusId" [statusList]="sysTable?.hatamotCartisimStatus"
+        (statusChange)="onStatusStatusChange(row, 'hatamotCartisimStatusId', $event)">
+    </status-select>
+</ng-template>
+
+<ng-template #supervisorTpl let-row let-index=" index" let-col="colDef">
+    <span [title]="row.userSupervisor">{{row.userSupervisor}}</span>
+</ng-template>
+
+<ng-template #pensiaAmountTpl let-row let-index="index" let-col="colDef">
+    <div class="rounded-sum">
+        <input matInput [(ngModel)]="row.pensiaAmount"
+            (blur)="onStatusStatusChange(row, 'pensiaAmount', row.pensiaAmount)">
+    </div>
+</ng-template>
+
+<ng-template #bituhLeumiAmountTpl let-row let-index="index" let-col="colDef">
+    <div class="rounded-sum">
+        <input matInput [(ngModel)]="row.bituhLeumiAmount"
+            (blur)="onStatusStatusChange(row, 'bituhLeumiAmount', row.bituhLeumiAmount)">
+    </div>
+</ng-template>
+
+<ng-template #nikuimAmountTpl let-row let-index="index" let-col="colDef">
+    <div class="rounded-sum">
+        <input matInput [(ngModel)]="row.nikuimAmount"
+            (blur)="onStatusStatusChange(row, 'nikuimAmount', row.nikuimAmount)">
+    </div>
+</ng-template>
+
+<ng-template #mikdamotAmountTpl let-row let-index="index" let-col="colDef">
+    <div class="rounded-sum">
+        <input matInput [(ngModel)]="row.mikdamotAmount"
+            (blur)="onStatusStatusChange(row, 'mikdamotAmount', row.mikdamotAmount)">
+    </div>
+</ng-template>
+
+
+<app-commnet-overlay *ngIf="showOverlay" (close)="showOverlay = false"></app-commnet-overlay>

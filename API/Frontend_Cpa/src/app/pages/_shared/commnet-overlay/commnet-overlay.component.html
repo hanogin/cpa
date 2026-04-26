@@ -1,0 +1,43 @@
+<div class="overlay-content" [@slideInOut]>
+
+    <div class="header">
+        <div class="header__title">הערות/קבצים</div>
+        <button class="header__button" mat-icon-button (click)="onClose()">
+            <mat-icon aria-label="Close">close</mat-icon>
+        </button>
+    </div>
+
+
+ 
+    <mat-tab-group>
+        <mat-tab label="צ'אט">
+            <ng-template matTabContent>
+                <app-comment></app-comment>
+            </ng-template>
+        </mat-tab>
+        <mat-tab label="הערות כללי">
+            <ng-template matTabContent>
+                <app-generic-comment></app-generic-comment>
+            </ng-template>
+        </mat-tab>
+        <!-- 
+            טבלה
+            עמודות - תאריך הוספה, שם המשתמש שהוסיף, הערה - כפתור מחיקה
+            
+         -->
+
+        <mat-tab label="מייל">
+            <ng-template matTabContent>
+                <app-comment-mail></app-comment-mail>
+            </ng-template>
+        </mat-tab>
+
+        <mat-tab label="היסטוריית סטטוסים">
+            <ng-template matTabContent>
+                <app-report-month-history></app-report-month-history>
+            </ng-template>
+        </mat-tab>
+
+
+    </mat-tab-group>
+</div>

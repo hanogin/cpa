@@ -1,0 +1,168 @@
+<h4>מחולל טפסים</h4>
+
+
+<div class="row flex-row-reverse">
+    <div class="col-2">
+        <button mat-button (click)="openPreviewForm(mytemplate)">תצוגה מקדימה</button>
+    </div>
+</div>
+<form [formGroup]="questionForm">
+    <div formGroupName="questions">
+        <button mat-icon-button (click)="addQuestion()">
+            <mat-icon>add</mat-icon>
+        </button>
+
+        <div formArrayName="question">
+            <div *ngFor="let phase of questionArray.controls; let currentQuestionIndex = index;"
+                [formGroupName]="currentQuestionIndex">
+
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>שאלה מספר {{currentQuestionIndex + 1}}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="row">
+                            <div class="col-5">
+                                <mat-form-field>
+                                    <input matInput placeholder="כותרת השדה" formControlName="label" value="value">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-5">
+                                <mat-form-field>
+                                    <mat-select placeholder="סוג השאלה" formControlName="inputType">
+                                        <mat-option *ngFor="let item of questionType" [value]="item.value">
+                                            {{item.label}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-2">
+                                <mat-checkbox formControlName="isRequired">חובה</mat-checkbox>
+                            </div>
+
+                            <div [ngSwitch]="questionArray.controls[currentQuestionIndex]['controls'].inputType.value">
+
+                                <!-- Text -->
+                                <div *ngSwitchCase="formType.Input">
+                                    <mat-form-field appearance="fill">
+                                        <input matInput placeholder="label" value="value" disabled>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Number -->
+                                <div *ngSwitchCase="formType.Number">
+                                    <mat-form-field appearance="fill">
+                                        <input matInput type="number" disabled>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Date -->
+                                <div *ngSwitchCase="formType.Date">
+                                </div>
+
+                                <!-- Select -->
+                                <div *ngSwitchCase="formType.Select">
+                                    <div formArrayName="options">
+
+                                        <button (click)="addOptions(currentQuestionIndex)" mat-icon-button
+                                            color="primary">
+                                            <mat-icon>add</mat-icon>
+                                        </button>
+
+                                        <div *ngFor="let options of questionArray.controls[currentQuestionIndex]['controls'].options.controls; let currentOptionIndex = index;"
+                                            [formGroupName]="currentOptionIndex">
+
+
+                                            <!-- add button -->
+                                            <!-- <div style="    position: absolute;
+                                            top: 0;
+                                            right: 0;
+                                            width: 15px;
+                                            height: 16px;
+                                            -webkit-border-radius: 50%;
+                                            border-radius: 50%;
+                                            border: solid 2px;
+                                            border-color: rgba(0,0,0,.54);">
+                                            </div> -->
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <mat-form-field>
+                                                        <input matInput formControlName="label">
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="col">
+                                                    <button
+                                                        (click)="removeOption(currentQuestionIndex, currentOptionIndex)"
+                                                        mat-icon-button color="warn">
+                                                        <mat-icon>delete</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div *ngSwitchCase="formType.RadioGroup">
+                                    <div formArrayName="options">
+
+                                        <button (click)="addOptions(currentQuestionIndex)" mat-icon-button
+                                            color="primary">
+                                            <mat-icon>add</mat-icon>
+                                        </button>
+
+                                        <div *ngFor="let options of questionArray.controls[currentQuestionIndex]['controls'].options.controls; let currentOptionIndex = index;"
+                                            [formGroupName]="currentOptionIndex">
+
+                                            <div class="row">
+                                                <div class="col-1 text-end">
+                                                    <div class="mat-radio-circle">
+                                                        <input type="radio" id="option1" name="options" value="option1"
+                                                            disabled>
+                                                        <label for="option1"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <mat-form-field>
+                                                        <input matInput formControlName="label">
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="col">
+                                                    <button
+                                                        (click)="removeOption(currentQuestionIndex, currentOptionIndex)"
+                                                        mat-icon-button color="warn">
+                                                        <mat-icon>delete</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <span (click)="removeQuestion(currentQuestionIndex)">מחיקת שאלה</span>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<ng-template #mytemplate>
+    <h1 mat-dialog-title>
+        תצוגה מקדימה
+    </h1>
+    <mat-dialog-content>
+        <div class="mt-1">
+            <formly-form class="mt-5" [model]="model" [fields]="fields" [options]="options" [form]="previewForm">
+            </formly-form>
+        </div>
+        {{previewForm.value | json}}
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <!-- <button mat-button (click)="onNoClick()">No Thanks</button>
+        <button mat-button [mat-dialog-close]="data.animal" cdkFocusInitial>Ok</button> -->
+    </mat-dialog-actions>
+</ng-template>

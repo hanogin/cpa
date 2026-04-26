@@ -1,0 +1,15 @@
+.mat-mdc-tab-link {
+    background-color: var(--primary-color-200);
+    margin: 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+
+    a.mat-tab-link {
+        font-size: 20px;
+        text-align: center;
+        min-width: 187px;
+        min-height: 60px;
+    }
+}

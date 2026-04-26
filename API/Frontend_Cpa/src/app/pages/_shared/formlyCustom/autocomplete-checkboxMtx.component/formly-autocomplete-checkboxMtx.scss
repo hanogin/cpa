@@ -1,0 +1,50 @@
+::ng-deep .ng-dropdown-panel .ng-placeholder {
+    min-width: fit-content !important;
+}
+
+::ng-deep [dir=rtl] .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+    text-align: right;
+    min-width: fit-content;
+}
+
+::ng-deep .ng-dropdown-panel.ng-select-bottom {
+    min-width: fit-content !important;
+}
+
+.myPanelClass {
+    margin-top: 0;
+    min-height: 50px;
+}
+
+::ng-deep .ng-select .ng-select-container .ng-value-container .ng-input>input {
+    display: none;
+}
+
+
+::ng-deep .ng-select .ng-select-container {
+    height: 50px;
+    font-size: small;
+    padding: 10px;
+    color: white !important;
+}
+
+::ng-deep .mat-select-value {
+    padding-right: 1px;
+}
+
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
+    color: white !important;
+}
+
+::ng-deep .ng-select .ng-arrow {
+    border-color: white transparent transparent !important;
+    margin-right: 5px;
+}
+
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
+    position: relative !important;
+}
+
+::ng-deep .ng-select .ng-clear-wrapper {
+    color: white !important;
+}

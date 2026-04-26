@@ -1,0 +1,46 @@
+<div class="feedback-container">
+  <div class="emoji-box">
+    <h1>נשמח לשמוע איך החוויה שלך מהשימוש ב-funda</h1>
+
+    <div class="emoji-rating">
+      <div class="emoji" *ngFor="let feedback of feedbackOptions" (click)="rate(feedback.value)">
+        <img [src]="feedback.icon" alt="{{feedback.label}}" [ngClass]="{'selected': feedback.value === rating}">
+        <p>{{feedback.label}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="control-line row">
+    <div class="feedback-title col">
+      <span>איזה כיף לשמוע!</span>
+      <p>נשמח לדעת מה אהבת ובמה עוד אפשר להשתפר</p>
+    </div>
+
+    <div class="col d-flex justify-content-end align-items-center">
+      <!-- <button mat-button class="simple-button icon-button reverse-icon-button" style="margin-left: 15px;">
+        <span>הוספת קובץ</span>
+        <mat-icon svgIcon="attachment"></mat-icon>
+      </button> -->
+
+      <formly-form [options]="options" [form]="form" [model]="model" [fields]="fields">
+      </formly-form>
+    </div>
+  </div>
+
+  <div class="feedback-text-container">
+    <mat-form-field class="custom-textarea">
+      <textarea matInput placeholder="אהבתי..." [(ngModel)]="feedbackText" rows="10"></textarea>
+    </mat-form-field>
+
+    <div class="text-center">
+      <button mat-button type="submit" class="approve-button" [disabled]="feedbackText.length == 0"
+        (click)="sendFeedback()">
+        שליחת משוב
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="half-smile-logo">
+  <img src="../../../assets/half-logo.png" alt="Half Smile Logo">
+</div>

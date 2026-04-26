@@ -1,0 +1,26 @@
+<div class="row">
+    <div class="col-6">
+        <button mat-button (click)="adddEditOffice(null)">הוספת משרד</button>
+    </div>
+</div>
+<mtx-grid [data]="dataTable" [showToolbar]="false" [columns]="columns" [pageSize]="20" [loading]="loading"
+    [cellSelectable]="false" 
+    [cellTemplate]="
+{
+    action: actionTpl,
+}"
+    >
+</mtx-grid>
+
+<ng-template #actionTpl let-row let-index="index" let-col="colDef">
+    <div class="d-flex align-items-center">
+        <button mat-icon-button class="icon-color" matTooltip="עדכון פרטים"
+            [routerLink]="['' + row.office + '/info']">
+            <mat-icon>edit</mat-icon>
+        </button>
+    </div>
+</ng-template>
+
+
+
+

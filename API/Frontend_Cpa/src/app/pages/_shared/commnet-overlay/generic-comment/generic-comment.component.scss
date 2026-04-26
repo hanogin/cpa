@@ -1,0 +1,21 @@
+.keep-card {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border-radius: 8px;
+  }
+  
+  .title-field {
+    width: 100%;
+  }
+  
+  .content-field {
+    width: 100%;
+  }
+  
+  mat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  

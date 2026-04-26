@@ -1,0 +1,25 @@
+<mat-card>
+    <mat-card-header>
+        <div class="header-content">
+            <button mat-icon-button (click)="goBack()">
+                <mat-icon svgIcon="chevron-left"></mat-icon>
+            </button>
+            <div>
+                <mat-card-title>{{ title }}</mat-card-title>
+                <mat-card-subtitle>{{ subTitle }}</mat-card-subtitle>
+            </div>
+        </div>
+    </mat-card-header>
+    <mat-card-content>
+        <nav mat-tab-nav-bar [tabPanel]="tabPanel" *ngIf="currMember" class="mb-4 custom-tabs">
+            <a mat-tab-link *ngFor="let link of navLinks" [routerLink]="link.link" routerLinkActive
+                #rla="routerLinkActive" [routerLinkActiveOptions]="{ exact: true }" [active]="rla.isActive">
+                <mat-icon class="mat-icon-tab" [svgIcon]="link.icon"></mat-icon>
+                <span style="margin-top: 2px;">{{ link.label }}</span>
+            </a>
+        </nav>
+        <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+        <div class="primary-divider section-divider"></div>
+        <router-outlet></router-outlet>
+    </mat-card-content>
+</mat-card>

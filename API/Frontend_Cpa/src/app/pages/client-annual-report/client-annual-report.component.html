@@ -1,0 +1,136 @@
+<div class="row justify-content-center mt-4">
+    <div class="col-2 mb-2">
+        <mat-form-field class="example-full-width" appearance="outline">
+            <mat-label>בחירת שנה לדיווח</mat-label>
+            <input matInput id="startDate" [matDatepicker]="reportMonth" [(ngModel)]="reportMonthDate">
+            <mat-datepicker-toggle matSuffix [for]="reportMonth"></mat-datepicker-toggle>
+            <mat-datepicker #reportMonth startView="multi-year" (yearSelected)="closeDatePicker(reportMonth, $event)">
+            </mat-datepicker>
+            <mat-hint>
+            </mat-hint>
+            <!-- <mat-hint *ngIf="isCurrentMonthReported">
+                <h4 class="text-danger">קיים דיווח לחודש זה</h4>
+            </mat-hint> -->
+        </mat-form-field>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <mat-form-field>
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="search" name="allSearch" placeholder="חפש לפי שם" (ngModelChange)="onSearch()">
+        </mat-form-field>
+    </div>
+</div>
+
+
+<mtx-grid [data]="clientReport" [columns]="reportColumn" [multiSelectionWithClick]="true" [pageSize]="20"
+    [loading]="isLoading" [disableRowClickSelection]="true" [showPaginator]="true" [cellSelectable]="false"
+    [cellTemplate]="{
+            reportHaziShnati126: reportHaziShnati126Tpl, 
+            reportSofShana126: reportSofShana126Tpl, 
+            itkabelHazara126: itkabelHazara126Tpl, 
+            nishlachChatum126: nishlachChatum126Tpl, 
+            hatamotBankTo: hatamotBankToTpl, 
+            hatamotSpakimTo: hatamotSpakimToTpl, 
+            reportCaspi: reportCaspiTpl, 
+            protocols: protocolsTpl, 
+            asifaShnatit: asifaShnatitTpl, 
+            reportMiluli: reportMiluliTpl, 
+            docReturnSign: docReturnSignTpl, 
+            sendToMasHachnasaSign: sendToMasHachnasaSignTpl, 
+            sendToRashamSign: sendToRashamSignTpl, 
+            pkudotNosafotTransferIncom: pkudotNosafotTransferIncomTpl, 
+            isSend101: isSend101Tpl, 
+            }">
+</mtx-grid>
+
+<ng-template #reportHaziShnati126Tpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.reportHaziShnati126"
+        (change)="toggle(row, 'reportHaziShnati126',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #reportSofShana126Tpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.reportSofShana126"
+        (change)="toggle(row, 'reportSofShana126',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+
+<ng-template #itkabelHazara126Tpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.itkabelHazara126"
+        (change)="toggle(row, 'itkabelHazara126',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #nishlachChatum126Tpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.nishlachChatum126"
+        (change)="toggle(row, 'nishlachChatum126',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #hatamotBankToTpl let-row let-index="index" let-col="colDef">
+    <div *ngIf="row.hatamotBankTo">
+        <span (click)="editDate(row, 'hatamotBankTo', 'התאמות בנק עד')" style="text-decoration: underline; cursor: pointer;">{{row.hatamotBankTo | date: 'dd/MM/yyyy'}}</span>
+    </div>
+    <div *ngIf="!row.hatamotBankTo">
+        <button mat-icon-button (click)="editDate(row, 'hatamotBankTo', 'התאמות בנק עד')">
+            <mat-icon aria-label="label">add</mat-icon>
+        </button>
+    </div>
+</ng-template>
+<ng-template #hatamotSpakimToTpl let-row let-index="index" let-col="colDef">
+  
+    <div *ngIf="row.hatamotSpakimTo">
+        <span (click)="editDate(row, 'hatamotSpakimTo', 'התאמות ספקים עד')" style="text-decoration: underline; cursor: pointer;">{{row.hatamotSpakimTo | date: 'dd/MM/yyyy'}}</span>
+    </div>
+    <div *ngIf="!row.hatamotSpakimTo">
+        <button mat-icon-button (click)="editDate(row, 'hatamotSpakimTo', 'התאמות ספקים עד')">
+            <mat-icon aria-label="label">add</mat-icon>
+        </button>
+    </div>
+
+
+</ng-template>
+<ng-template #reportCaspiTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.reportCaspi"
+        (change)="toggle(row, 'reportCaspi',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #protocolsTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.protocols"
+        (change)="toggle(row, 'protocols',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #asifaShnatitTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.asifaShnatit"
+        (change)="toggle(row, 'asifaShnatit',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #reportMiluliTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.reportMiluli"
+        (change)="toggle(row, 'reportMiluli',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #docReturnSignTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.docReturnSign"
+        (change)="toggle(row, 'docReturnSign',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #sendToMasHachnasaSignTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.sendToMasHachnasaSign"
+        (change)="toggle(row, 'sendToMasHachnasaSign',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #sendToRashamSignTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.sendToRashamSign"
+        (change)="toggle(row, 'sendToRashamSign',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #pkudotNosafotTransferIncomTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.pkudotNosafotTransferIncom"
+        (change)="toggle(row, 'pkudotNosafotTransferIncom',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>
+<ng-template #isSend101Tpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle class="example-margin" [checked]="row.isSend101"
+        (change)="toggle(row, 'isSend101',  $event.checked)">
+    </mat-slide-toggle>
+</ng-template>

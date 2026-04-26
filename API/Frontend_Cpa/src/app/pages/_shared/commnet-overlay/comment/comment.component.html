@@ -1,0 +1,152 @@
+<input type="text">
+<div class="row">
+    <div class="col-12">
+
+        <!-- new comment card -->
+        <mat-card>
+            <mat-card-content>
+
+                <!-- <div style="border:1px solid #333;height:100px;widht:100%;padding:10px;" [(ngModel)]="commentModel"
+                    [mentionConfig]="mentionConfig" (itemSelected)="itemSelected($event)" contenteditable="true"
+                    id="my-content"></div> -->
+
+
+                <mat-form-field class="example-full-width">
+                    <mat-label>Leave a comment</mat-label>
+                    <textarea [(ngModel)]="commentModel" matInput placeholder="Ex. It makes me feel..."
+                        [mentionConfig]="mentionConfig"></textarea>
+                </mat-form-field>
+
+                <!-- <textarea
+                    [(ngModel)]="commentModel"
+                    matInput
+                    placeholder="Ex. It makes me feel..."
+                    id="my-content"
+                    [mentionConfig]="mentionConfig" (itemSelected)="itemSelected($event)" 
+                  ></textarea> -->
+
+
+                <!-- <textarea [(ngModel)]="commentModel" placeholder="Enter your text"></textarea> -->
+
+                <button (click)="fileInputNew.click()" mat-icon-button>
+                    <mat-icon>attach_file</mat-icon>
+                </button>
+
+                <input hidden (change)="onFilesSelected($event)" multiple #fileInputNew type="file" id="file">
+
+                <ul>
+                    <li *ngFor="let file of uploadedFiles; let i = index">
+                        <a target="_blank">{{ file.name }}</a>
+                        <button mat-icon-button (click)="removeFile(i)">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </li>
+                </ul>
+
+            </mat-card-content>
+
+            <mat-card-actions>
+                <button mat-button [disabled]="commentModel == '' || commentModel == null"
+                    (click)="addComent()">שליחה</button>
+                <button mat-button
+                    [disabled]="(commentModel == null || commentModel?.length == 0) && uploadedFiles.length == 0"
+                    (click)="[commentModel = null, uploadedFiles = []]">נקה</button>
+            </mat-card-actions>
+
+        </mat-card>
+
+        <mat-divider></mat-divider>
+
+        <mat-card *ngFor="let comment of comments" class="mb-2">
+            <mat-card-header>
+                <button *ngIf="!comment.isEdit" mat-icon-button [matMenuTriggerFor]="menu"
+                    aria-label="Example icon-button with a menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item (click)="onEditComment(comment)">
+                        <mat-icon>edit</mat-icon>
+                        <span>עריכה</span>
+                    </button>
+                    <button *ngIf="!comment.isPinToTop" mat-menu-item (click)="pintToTopComment(comment)">
+                        <mat-icon>pin</mat-icon>
+                        <span>להצמיד למעלה</span>
+                    </button>
+                    <button *ngIf="comment.isPinToTop" mat-menu-item (click)="unpinToTopComment(comment)">
+                        <mat-icon>pin</mat-icon>
+                        <span>בטל הצמדה</span>
+                    </button>
+                    <button mat-menu-item (click)="onDeleteComment(comment.clientMontlyReportCommentId)">
+                        <mat-icon>delete_outline</mat-icon>
+                        <span>מחיקה</span>
+                    </button>
+
+                </mat-menu>
+
+            </mat-card-header>
+            <!-- <img matCardImage src="Card wide image source"> -->
+            <mat-card-content>
+
+                <p *ngIf="!comment.isEdit" [innerHTML]="comment.comment | sanitizeHtml"></p>
+
+                <div class="d-flex flex-row-reverse">
+                    <button mat-button (click)="showCommentChild(comment)">הוספת הערה</button>
+                </div>
+
+                <textarea *ngIf="comment.isEdit" #currentComment></textarea>
+
+                <ul>
+                    <li *ngFor="let file of comment.files; let i = index">
+
+                        <a target="_blank">{{ file.fileName }}</a>
+                        <button *ngIf="!comment.isEdit" (click)="fileService.getFileById(file.fileId)">הורדה</button>
+                        <button *ngIf="comment.isEdit" (click)="deleteFileFromComment(file.fileId)">Remove</button>
+                    </li>
+                </ul>
+
+                <div *ngIf="comment.isEdit">
+                    <p>קבצים חדשים</p>
+                    <button (click)="fileInputNew.click()" mat-icon-button>
+                        <mat-icon>attach_file</mat-icon>
+                    </button>
+                    <ul>
+                        <li *ngFor="let file of uploadedFiles; let i = index">
+                            <a target="_blank">{{ file.name }}</a>
+                            <button (click)="removeFile(i)">Remove</button>
+                        </li>
+                    </ul>
+
+                    <div>
+                        <button mat-button (click)="onSaveEdit(comment)">עדכון</button>
+                        <button mat-button (click)="onDisableEdit()">ביטול</button>
+                    </div>
+                </div>
+
+                <div *ngIf="comment.showCommentInput">
+                    <mat-form-field>
+                        <textarea matInput [(ngModel)]="newChildComment"></textarea>
+                    </mat-form-field>
+                    <!-- <input type="file" (change)="onFileSelected($event.target.files, null, message)"> -->
+                    <button mat-raised-button color="primary"
+                        (click)="postChildComment(comment.clientMontlyReportCommentId)">הוספה</button>
+
+                    <p>תזכורת להוסיף קבצים</p>
+                </div>
+
+                <mat-card *ngFor="let childComment of comment.childComments">
+                    <mat-card-content>
+                        {{ childComment.comment }}
+                        <!-- <input type="file" (change)="onFileSelected($event.target.files, comment)"> -->
+                    </mat-card-content>
+                </mat-card>
+
+            </mat-card-content>
+            <!-- <mat-card-actions align="start">
+                <button mat-button (click)="onAction1">Action1</button>
+            </mat-card-actions> -->
+            <mat-card-footer>
+
+            </mat-card-footer>
+        </mat-card>
+    </div>
+</div>

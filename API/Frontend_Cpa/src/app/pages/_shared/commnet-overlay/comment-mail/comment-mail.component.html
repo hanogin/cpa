@@ -1,0 +1,55 @@
+<div class="row mt-3">
+    <div class="col-5">
+        <mat-form-field appearance="outline">
+            <mat-label *ngIf="file; else newFile">{{file.name}}</mat-label>
+            <ng-template #newFile>
+                <mat-label>בחירת קובץ</mat-label>
+            </ng-template>
+            <input matInput disabled>
+            <button type="button" style="cursor: pointer;" mat-icon-button matSuffix (click)="fileInput.click()">
+                <mat-icon>attach_file</mat-icon>
+            </button>
+
+            <button type="button" style="cursor: pointer;" mat-icon-button matSuffix (click)="resetSelectedFile()">
+                <mat-icon>clear</mat-icon>
+            </button>
+            <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" required>
+        </mat-form-field>
+    </div>
+    <div class="col-5">
+        <mat-form-field appearance="outline">
+            <mat-label>הערה</mat-label>
+            <textarea matInput [(ngModel)]="comment"></textarea>
+          </mat-form-field>
+    </div>
+    <div class="col-2 align-self-center">
+        <button mat-button [disabled]="!file" (click)="onSubmit()">שליחה</button>
+    </div>
+</div>
+
+
+
+
+
+<mtx-grid [data]="files" [columns]="columns" [pageSize]="20" [loading]="loading"  [showPaginator]="false" [cellSelectable]="false"
+    [cellTemplate]="{
+        insertedDateTime: insertedDateTimeTpl,
+        isForSend: isForSendTpl,
+        }">
+</mtx-grid>
+
+
+<ng-template #insertedDateTimeTpl let-row let-index="index" let-col="colDef">
+    {{row.insertedDateTime | date: 'h:mm yyyy-MM-dd' }}
+</ng-template>
+<!-- 
+<ng-template #downloadTpl let-row let-index="index" let-col="colDef">
+    <button mat-icon-button (click)="downloadFile(row.fileId)">
+        <mat-icon class="mat-18">download</mat-icon>
+    </button>
+</ng-template> -->
+
+
+<ng-template #isForSendTpl let-row let-index="index" let-col="colDef">
+    <mat-slide-toggle (change)="setIsForSend(row.fileId)" [checked]="row.isForSend"></mat-slide-toggle>
+  </ng-template>

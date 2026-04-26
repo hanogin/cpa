@@ -1,0 +1,115 @@
+::ng-deep .select-option-color {
+    height: 30px !important;
+    min-height: 30px !important;
+    min-width: 170px !important;
+    display: flex;
+    align-items: center;
+    background-color: var(--error-color) !important;
+    color: white !important;
+    border-radius: 100px;
+    margin: 10px;
+
+    .mdc-list-item__primary-text,
+    .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+        color: white !important;
+    }
+
+    .mat-pseudo-checkbox {
+        position: absolute;
+        left: auto;
+        margin: 0 !important;
+    }
+
+    .mdc-list-item__primary-text {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+.error-color {
+    background-color: var(--error-color) !important;
+}
+
+.waiting-color {
+    background-color: var(--waiting-color) !important;
+}
+
+.waiting-customer-color {
+    background-color: var(--waiting-customer) !important;
+}
+
+.success-color {
+    background-color: var(--approve-color) !important;
+}
+
+.naturel-color {
+    background-color: var(--naturel-color) !important;
+}
+
+.table-status-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-dot {
+    margin-left: 5px;
+    border-radius: 50%;
+    padding: 3.5px;
+    display: inline-block;
+}
+
+::ng-deep .no-arrow-picker {
+    .mat-mdc-select-arrow-wrapper {
+        visibility: collapse;
+    }
+}
+
+::ng-deep .empty-picker {
+    .mat-mdc-select-value {
+        width: 10%;
+    }
+
+    .mat-mdc-select-arrow-wrapper {
+        visibility: collapse;
+    }
+}
+
+::ng-deep .custom-scroll-select-panel {
+    overflow: hidden !important;
+    padding-left: 4px !important;
+
+    .mat-mdc-option.mdc-list-item {
+        margin-left: 15px;
+    }
+}
+
+::ng-deep .custom-scroll-select-panel .select-options-wrapper {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+::ng-deep .dropdown-select-divider {
+    position: absolute;
+    top: 5px;
+    left: 10px !important;
+    margin-left: 5px !important;
+    bottom: 5px;
+    width: 1px;
+    background-color: var(--control-color);
+    z-index: 1;
+}
+
+.disableStatus {
+    cursor: not-allowed;
+    width: max-content;
+    display: block;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}

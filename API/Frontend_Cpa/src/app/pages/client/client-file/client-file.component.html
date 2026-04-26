@@ -1,0 +1,35 @@
+<div class="row align-items-center" style="margin-bottom: 20px;">
+    <div class="col">
+        <mat-form-field class="search-bar-style">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="search" name="allSearch" placeholder="חיפוש קובץ" (ngModelChange)="onSearch()">
+        </mat-form-field>
+    </div>
+    <div class="col d-flex justify-content-end align-items-center">
+        <mat-paginator class="topPagePane" [length]="filterClients.length" [pageSize]="pageSize"
+            [pageSizeOptions]="[10, 20, 50, 100]"></mat-paginator>
+        <button mat-button class="approve-button" (click)="fileInput.click()">
+            <span>הוספת קובץ</span>
+        </button>
+        <input hidden (change)="onChange($event)" #fileInput type="file" id="file" required>
+    </div>
+</div>
+
+<div class="row">
+    <mtx-grid class="hidePagination" [data]="filteredDataTable" [columns]="columns" [pageSize]="pageSize"
+        [multiSelectionWithClick]="false" [cellTemplate]="{
+        index:indexTpl,
+        createDate:createDateTpl
+        }" [cellSelectable]="false">
+    </mtx-grid>
+
+    <ng-template #indexTpl let-row let-index="index" let-col="colDef">
+        {{index + 1}}
+    </ng-template>
+
+    <ng-template #createDateTpl let-row let-index="index" let-col="colDef">
+        {{row.createDate | date: 'dd-MM-yyyy' }}
+    </ng-template>
+
+
+</div>

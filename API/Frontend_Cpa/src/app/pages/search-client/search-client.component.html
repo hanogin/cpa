@@ -1,0 +1,100 @@
+<div class="row align-items-center" style="margin-bottom: 20px;">
+    <div class="col-6">
+        <mat-form-field class="search-bar-style">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="search" name="allSearch" placeholder="חפש לפי שם/מס הכנסה/ניכויים"
+                (ngModelChange)="onSearch()">
+        </mat-form-field>
+    </div>
+    <div class="col d-flex justify-content-end align-items-center">
+        <mat-paginator class="topPagePane" [length]="filterClients?.length" [pageSize]="pageSize"
+            [pageSizeOptions]="[10, 20, 50, 100]"></mat-paginator>
+        <button mat-button class="secondary-button icon-button" (click)="isFormVisible = !isFormVisible">
+            <mat-icon svgIcon="list"></mat-icon>
+            <span>סינון</span>
+        </button>
+        <button mat-button class="secondary-button icon-button" (click)="downloadClientsExcel()" style="margin-right: 10px">
+            <mat-icon>file_download</mat-icon>
+            <span>הורדת אקסל</span>
+        </button>
+        <button mat-button class="secondary-button icon-button" (click)="openExportDialog()" style="margin-right: 10px">
+            <mat-icon>file_download</mat-icon>
+            <span>הפקת דוח שכר טרחה</span>
+        </button>
+        <button mat-button class="approve-button icon-button" (click)="goToMember()" style="margin-right: 10px">
+            <mat-icon svgIcon="user-add"></mat-icon>
+            <span>הוספת לקוח</span>
+        </button>
+    </div>
+</div>
+
+
+<!-- filter pane -->
+<div *ngIf="isFormVisible" class="filter-pane">
+    <form [formGroup]="form">
+        <formly-form [model]="model" [options]="options" [fields]="fields" [form]="form"></formly-form>
+        <div class="col d-flex justify-content-end align-items-center">
+            <button mat-button (click)="form.reset()" class="cancel-button">איפוס</button>
+            <button mat-button (click)="onSearchFiltetr()" class="primary-button"
+                style="margin-right: 10px;">שמירה</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-container">
+    <mtx-grid class="hidePagination" [data]="paginatedData" [pageSize]="pageSize" [columns]="columns" [rowHover]="true"
+        [rowClassFormatter]="rowClassFormatter" [loading]="!filterClients" [rowSelectable]="true"
+        [hideRowSelectionCheckbox]="true" [cellSelectable]="false" [cellTemplate]="{
+                  action: actionTpl, 
+                  isMikdamot: mikdamotTpl,
+                  isSalary: salaryTlp,
+                  supervisor: supervisorTpl,
+                  maamReportTypeDesc: maamReportTpl,
+                  clientTypeDesc: clientTypeTpl}">
+    </mtx-grid>
+</div>
+
+<ng-template #actionTpl let-row let-index="index" let-col="colDef">
+    <div class="d-flex align-items-center">
+        <button mat-icon-button class="icon-color" matTooltip="עדכון פרטים"
+            [routerLink]="['/pages/client/' + row.clientId + '/details']">
+            <mat-icon>edit</mat-icon>
+        </button>
+        <span class="status-dot" [ngClass]="{'status-dot-green': row.isActive, 'status-dot-red': !row.isActive}"
+            [matTooltip]="row.isActive? 'פעיל' : 'לא פעיל'"></span>
+    </div>
+</ng-template>
+
+
+<ng-template #mikdamotTpl let-row let-index="index" let-col="colDef">
+    <div *ngIf="row.isMikdamot == 'כן'">
+        <mat-icon class="pink-icon">check</mat-icon>
+    </div>
+</ng-template>
+
+<ng-template #salaryTlp let-row let-index=" index" let-col="colDef">
+    <div>
+        {{row.isSalary ? 'כן':'לא'}}
+    </div>
+    <!-- <div *ngIf="row.isSalary == 'כן'">
+        <mat-icon class="pink-icon">check</mat-icon>
+    </div> -->
+</ng-template>
+
+<ng-template #maamReportTpl let-row let-index=" index" let-col="colDef">
+    <div>
+        {{row.maamReportTypeDesc}}
+    </div>
+</ng-template>
+
+<ng-template #clientTypeTpl let-row let-index=" index" let-col="colDef">
+    <div>
+        {{row.clientTypeDesc}}
+    </div>
+</ng-template>
+
+<ng-template #supervisorTpl let-row let-index=" index" let-col="colDef">
+    <span *ngFor="let items of row.userSupervisors">
+        {{items.supervisorFullName}}
+    </span>
+</ng-template>

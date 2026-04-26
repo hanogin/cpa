@@ -1,0 +1,44 @@
+{
+  "name": "empty-material",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:prod": "npm run build -- --prod --aot --base-href ./",
+    "watch": "ng build --watch --configuration development"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^16.2.0",
+    "@angular/cdk": "~16.2.8",
+    "@angular/common": "^16.2.0",
+    "@angular/compiler": "^16.2.0",
+    "@angular/core": "^16.2.0",
+    "@angular/forms": "^16.2.0",
+    "@angular/material": "~16.2.8",
+    "@angular/material-moment-adapter": "^16.2.13",
+    "@angular/platform-browser": "^16.2.0",
+    "@angular/platform-browser-dynamic": "^16.2.0",
+    "@angular/router": "^16.2.0",
+    "@ng-matero/extensions": "^16.1.1",
+    "@ngx-formly/core": "^6.0.0",
+    "@ngx-formly/material": "^6.2.2",
+    "@tinymce/tinymce-angular": "^7.0.0",
+    "angular-mentions": "^1.5.0",
+    "bootstrap": "^5.2.1",
+    "lodash.clonedeep": "^4.5.0",
+    "moment": "^2.29.4",
+    "ngx-mat-select-search": "^7.0.6",
+    "rxjs": "~7.5.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.13.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^16.2.9",
+    "@angular/cli": "^16.2.9",
+    "@angular/compiler-cli": "^16.2.0",
+    "@ngx-formly/schematics": "^6.2.2",
+    "typescript": "~5.1.3"
+  }
+}

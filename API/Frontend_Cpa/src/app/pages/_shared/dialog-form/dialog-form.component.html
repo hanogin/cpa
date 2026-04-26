@@ -1,0 +1,22 @@
+<div mat-dialog-content style="padding: 30px 50px;">
+    <div class="modal-header">
+        <h2 class="modal-title">{{data.title}}</h2>
+        <button class="close-button" type="button" mat-icon-button (click)="onDismiss()">
+            <mat-icon svgIcon="cancel"></mat-icon>
+        </button>
+    </div>
+
+
+    <form [formGroup]="form" class="mt-1">
+        <formly-form [options]="data.options" [form]="form" [model]="model" [fields]="data.fields">
+        </formly-form>
+    </form>
+
+    <div class="col d-flex justify-content-end align-items-center" style="padding-left: 16px;
+    padding-right: 16px;">
+        <button (click)="onSubmit()" mat-button class="approve-button" [disabled]="form.invalid"
+            style="min-width: 100px;">
+            אישור
+        </button>
+    </div>
+</div>

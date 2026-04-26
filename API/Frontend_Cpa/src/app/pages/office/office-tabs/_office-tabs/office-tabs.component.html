@@ -1,0 +1,25 @@
+<mat-card>
+    <mat-card-content>
+        <div class="conteiner">
+
+            <div class="d-flex flex-row-reverse">
+                <div class="p-2 ">
+                    <button mat-icon-button class="back-button" (click)="goBack()" matTooltip="אחורה">
+                        <mat-icon>arrow_back</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+                <a mat-tab-link *ngFor="let link of navLinks" [routerLink]="link.link" routerLinkActive
+                    #rla="routerLinkActive" [routerLinkActiveOptions]="{exact: true}" [active]="rla.isActive">
+                    {{link.label}}
+                </a>
+            </nav>
+        </div>
+
+        <mat-tab-nav-panel #tabPanel>
+            <router-outlet></router-outlet>
+        </mat-tab-nav-panel>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,227 @@
+.navbar-spacer {
+  flex: 1 1 auto;
+}
+
+.navbar {
+  z-index: 2;
+  background-color: transparent;
+}
+
+.navbar-brand {
+  display: block;
+  text-align: center;
+  padding: 20px 0;
+  color: var(--secondary-color);
+}
+
+.navbar-container {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.navbar-is-mobile .navbar {
+  position: fixed;
+  z-index: 2;
+}
+
+.navbar-sidenav-container {
+  flex: 1;
+}
+
+.navbar-is-mobile .navbar-sidenav-container {
+  flex: 1 0 auto;
+}
+
+mat-sidenav {
+  min-width: 180px !important;
+  background-color: var(--primary-color);
+  border-bottom-left-radius: 79px !important;
+  border-top-left-radius: 79px !important;
+  margin-top: -18px !important;
+  margin-bottom: 10px !important;
+}
+
+.progress-bar-container {
+  height: 5px;
+}
+
+a.mat-list-item.active {
+  background: var(--accent-color);
+}
+
+#push-bottom {
+  position: absolute;
+  bottom: 0;
+}
+
+.mat-icon-nav {
+  vertical-align: top;
+  margin-left: 5px;
+  color: var(--text-color);
+}
+
+.mdc-list-item.active .mat-icon-nav {
+  color: var(--icon-active-color);
+}
+
+.menu-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-color);
+}
+
+.mdc-list-item.active .menu-title {
+  color: var(--icon-active-color);
+}
+
+a.mat-mdc-list-item.mdc-list-item.mat-mdc-list-item-interactive.mat-mdc-list-item-single-line.mdc-list-item--with-one-line.active::after {
+  border-bottom: 1px solid var(--active-border-color);
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+}
+
+a.mat-mdc-list-item.mdc-list-item.mat-mdc-list-item-interactive.mat-mdc-list-item-single-line.mdc-list-item--with-one-line::after {
+  border-bottom: 1px solid var(--border-color);
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.navbar-icon {
+  width: 64px;
+  height: 32px;
+  margin-right: 15px;
+  margin-left: 15px;
+}
+
+.greeting-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+
+.greeting-text {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.sub-greeting-text {
+  font-size: 16px;
+}
+
+mat-sidenav-content.sidenav-content {
+  background-color: var(--background-color);
+}
+
+.mat-sidenav-container {
+  background-color: transparent;
+}
+
+.rotated mat-icon {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease-in-out;
+}
+
+
+$large-size-button: 75px;
+$large-size-icon: 48px;
+
+button[mat-icon-button] {
+  &.icon-button-large {
+    width: $large-size-button;
+    height: $large-size-button;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .mat-icon {
+      width: $large-size-icon;
+      height: $large-size-icon;
+      font-size: $large-size-icon;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    ::ng-deep svg {
+      width: $large-size-icon !important;
+      height: $large-size-icon !important;
+    }
+  }
+}
+
+
+@media (max-width: 768px) {
+  .navbar-icon {
+    width: 48px;
+    height: 24px;
+    margin-right: 15px;
+    margin-left: 15px;
+  }
+
+  .greeting-text {
+    font-size: 16px;
+  }
+
+  .sub-greeting-text {
+    font-size: 12px;
+  }
+
+  $large-size-button: 36px;
+  $large-size-icon: 36x;
+
+  button[mat-icon-button] {
+    &.icon-button-large {
+      width: $large-size-button;
+      height: $large-size-button;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .mat-icon {
+        width: $large-size-icon;
+        height: $large-size-icon;
+        font-size: $large-size-icon;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      ::ng-deep svg {
+        width: $large-size-icon !important;
+        height: $large-size-icon !important;
+      }
+    }
+  }
+
+}
+
+.parent-list {
+  list-style: none;
+  /* Remove bullets */
+  padding-right: 0;
+  /* Remove default padding */
+  margin-right: 0;
+  /* Remove default margin */
+}

@@ -1,0 +1,29 @@
+<mtx-select disableOptionCentering panelClass="myPanelClass" placeholder="{{field.props.label}}" [searchable]="true"
+    [items]="items" [bindLabel]="field.props.bindLabel" [multiple]="true" [formControl]="formControl"
+    [closeOnSelect]="false" bindValue="value" dropdownPosition="bottom">
+
+    <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+        <div *ngIf="formControl?.value.length == 1" class="ng-values-list">
+            <span class="ng-value" *ngFor="let item of items ">
+                <span class="ng-value-label">{{item[props.bindLabel]}}</span>
+                <span class="ng-value-icon right" (click)="clear(item)">×</span>
+            </span>
+        </div>
+        <div *ngIf="formControl?.value.length > 1" class="ng-summary-list">
+            <div class="ng-value">
+                <span class="ng-value-label">{{ formControl?.value.length }} נבחרו</span>
+            </div>
+        </div>
+
+    </ng-template>
+
+    <div>
+        stam text
+    </div>
+
+    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+        <input id="item-{{index}}" type="checkbox" [(ngModel)]="item$.selected"
+            [ngModelOptions]="{ standalone : true }" /> {{item[props.bindLabel]}}
+    </ng-template>
+
+</mtx-select>

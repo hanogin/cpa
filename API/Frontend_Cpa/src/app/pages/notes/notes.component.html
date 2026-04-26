@@ -1,0 +1,183 @@
+<!-- new note -->
+<!-- main date picker -->
+<div class="row justify-content-center mt-4">
+    <div class="col-2 mb-2">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>הוספת הערה</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <form [formGroup]="noteForm" (ngSubmit)="onSubmit()">
+
+                    <mat-form-field>
+                        <mat-label>סוג הודעה</mat-label>
+                        <mat-select placeholder="בחר סוג" formControlName="isCheckbox">
+                            <mat-option [value]="false">הודעה</mat-option>
+                            <mat-option [value]="true">רשימה</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>כותרת</mat-label>
+                        <input matInput placeholder="Title" formControlName="title">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>שיוך ללקוח</mat-label>
+                        <mtx-select [items]="clients" bindLabel="label" bindValue="value" formControlName="clientId">
+                        </mtx-select>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>שיוך לעבוד</mat-label>
+                        <mtx-select [items]="users" bindLabel="label" bindValue="value" formControlName="userId">
+                        </mtx-select>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>סוג פעולה</mat-label>
+                        <mtx-select [items]="generalTask" bindLabel="label" bindValue="value"
+                            formControlName="generalTaskId">
+                        </mtx-select>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>תאריך יעד</mat-label>
+                        <mtx-datetimepicker #datetimePicker type="date"></mtx-datetimepicker>
+                        <input [mtxDatetimepicker]="datetimePicker" formControlName="dueDate" matInput>
+                        <mtx-datetimepicker-toggle [for]="datetimePicker" matSuffix></mtx-datetimepicker-toggle>
+                    </mat-form-field>
+
+                    <button type="button" mat-icon-button (click)="togglePin()">
+                        <mat-icon [fontSet]="noteForm.get('isPinned').value ? undefined : 'material-icons-outlined'">
+                            push_pin
+                        </mat-icon>
+                    </button>
+
+
+                    <!-- Conditionally display this div based on the isCheckbox value -->
+                    <div *ngIf="noteForm.get('isCheckbox')?.value; else notCheckbox">
+                        <label>Checkboxes:</label>
+                        <div>
+                            <mat-form-field>
+                                <mat-label>New checkbox text</mat-label>
+                                <input matInput [(ngModel)]="newCheckboxText" [ngModelOptions]="{standalone: true}"
+                                    placeholder="New checkbox text">
+                            </mat-form-field>
+                            <button mat-raised-button color="primary" type="button" [disabled]="newCheckboxText == ''"
+                                (click)="addCheckbox(newCheckboxText)">Add
+                                Checkbox</button>
+                        </div>
+                        <div formArrayName="checkboxes" *ngFor="let checkbox of checkboxes.controls; let i = index">
+                            <mat-form-field>
+                                <input matInput [formControlName]="i" type="text">
+                            </mat-form-field>
+                            <button mat-icon-button color="warn" type="button" (click)="removeCheckbox(i)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Define the else block -->
+                    <ng-template #notCheckbox>
+                        <div>
+                            <mat-form-field>
+                                <mat-label>תוכן</mat-label>
+                                <textarea matInput placeholder formControlName="body" rows="6"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </ng-template>
+                </form>
+            </mat-card-content>
+
+            <mat-card-actions>
+                <button mat-button color="primary" (click)="saveNote()" [disabled]="noteForm.invalid">Save</button>
+                <button mat-button color="warn" (click)="cancel()">Cancel</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+<div class="row">
+    <mat-card *ngFor="let note of notes" class="col-md-4">
+        <mat-card-header>
+            <mat-card-title *ngIf="!note.isEditMode; else editTitleTemplate">{{note.title }}</mat-card-title>
+    
+            <ng-template #editTitleTemplate>
+                <mat-form-field appearance="fill">
+                    <input matInput [(ngModel)]="note.title">
+                </mat-form-field>
+            </ng-template>
+    
+            <mat-card-subtitle *ngIf="!note.isEditMode; else editSubtitleTemplate">
+    
+                <span>נוצר ב: {{ note.createdAt | date:'yyyy-MM-dd' }}</span>
+    
+                <span class="ms-4 me-3">לקוח: {{ note.clientFull }}</span>
+                <span>משתמש: {{ note.userFull }}</span>
+    
+                <span class="ms-4 me-3">תאריך יעד: {{ note.dueDate | date:'yyyy-MM-dd' }}</span>
+            </mat-card-subtitle>
+    
+            <ng-template #editSubtitleTemplate>
+                {{ note.createdAt | date }}
+    
+                <div class="row">
+                    <div class="col-4">
+                        <mat-form-field>
+                            <mtx-select [items]="clients" bindLabel="label" bindValue="value" name="clienrtId" [(ngModel)]="note.clientId" appendTo="body"
+                                (ngModelChange)="onUpdateNote(note)">
+                            </mtx-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-4">
+                        <mat-form-field>
+                            <mtx-select [items]="users" bindLabel="label" (ngModelChange)="onUpdateNote(note)" bindValue="value" name="userId"
+                                [(ngModel)]="note.userId">
+                            </mtx-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-4">
+    
+                        <mat-form-field>
+                            <mat-label>תאריך יעד</mat-label>
+                            <mtx-datetimepicker #datetimePicker type="date"></mtx-datetimepicker>
+                            <input [mtxDatetimepicker]="datetimePicker" [(ngModel)]="note.dueDate" matInput name="dueDate">
+                            <mtx-datetimepicker-toggle [for]="datetimePicker" matSuffix></mtx-datetimepicker-toggle>
+                        </mat-form-field>
+                    </div>
+                </div>
+                   
+             
+            </ng-template>
+    
+            <button mat-icon-button class="edit-button" (click)="note.isEditMode = !note.isEditMode">
+                <mat-icon>{{ note.isEditMode ? 'done' : 'edit' }}</mat-icon>
+            </button>
+    
+        </mat-card-header>
+        <mat-card-content>
+            <div *ngIf="!note.isCheckbox; else checkboxTemplate">
+                <mat-form-field>
+                    <mat-label>Content</mat-label>
+                    <textarea matInput [value]="note.body" (blur)="onTextAreaBlur(note, $event)"></textarea>
+                </mat-form-field>
+            </div>
+            <ng-template #checkboxTemplate>
+                <mat-list>
+                    <mat-list-item *ngFor="let currCheckbox of note.checkboxes" class="checkbox-item">
+                        <mat-checkbox [checked]="currCheckbox.isDone"
+                            (change)="toggleCheckbox(currCheckbox)"></mat-checkbox>
+                        <mat-form-field appearance="fill" class="checkbox-input">
+                            <input matInput [value]="currCheckbox.body"
+                                (blur)="onCheckboxTextAreaBlur(currCheckbox, $event)">
+                        </mat-form-field>
+                    </mat-list-item>
+                </mat-list>
+                <mat-form-field appearance="fill">
+                    <input matInput placeholder="שורה חדשה" (blur)="addCheckboxInExistNote(note.noteId, $event)">
+                </mat-form-field>
+            </ng-template>
+        </mat-card-content>
+    </mat-card>
+</div>

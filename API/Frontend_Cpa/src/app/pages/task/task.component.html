@@ -1,0 +1,44 @@
+<div class="row">
+    <div class="col-6">
+        <button mat-button (click)="addEdit(null)">הוספת משימה</button>
+    </div>
+</div>
+<mtx-grid [data]="taskList" [columns]="columns" [pageSize]="20" [loading]="loading" [cellSelectable]="false"
+    [cellTemplate]="{
+        body: bodyTpl,
+        createDate: createDateTpl,
+        taskStatusDesc: taskStatusDescTpl,
+        }">
+</mtx-grid>
+
+
+
+<ng-template #bodyTpl let-row let-index="index" let-col="colDef">
+    <span style="
+     width : 100px;
+  overflow:hidden;
+  display:inline-block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+        ">{{row.body }}</span>
+
+</ng-template>
+<ng-template #createDateTpl let-row let-index="index" let-col="colDef">
+    {{row.createDate | date: 'dd-MM-yyyy' }}
+</ng-template>
+<ng-template #endDateTpl let-row let-index="index" let-col="colDef">
+    {{row.endDate | date: 'dd-MM-yyyy' }}
+</ng-template>
+<ng-template #dueDateTpl let-row let-index="index" let-col="colDef">
+    {{row.dueDate | date: 'dd-MM-yyyy' }}
+</ng-template>
+<ng-template #taskStatusDescTpl let-row let-index="index" let-col="colDef">
+    
+    <mat-form-field appearance="outline">
+        <mtx-select [(ngModel)]="selectedTaskStatus" name="selectedTaskStatus" appearance="outline">
+            <mtx-option *ngFor="let item of taskStatus">
+                {{item.label}}
+            </mtx-option>
+        </mtx-select>
+    </mat-form-field>
+</ng-template>

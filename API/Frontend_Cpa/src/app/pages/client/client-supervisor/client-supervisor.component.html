@@ -1,0 +1,19 @@
+<div class="row align-items-center" style="margin-bottom: 20px;">
+    <div class="col">
+        <mat-form-field class="search-bar-style">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="search" name="allSearch" placeholder="חיפוש" (ngModelChange)="onSearch()">
+        </mat-form-field>
+    </div>
+    <div class="col d-flex justify-content-end align-items-center">
+        <mat-paginator class="topPagePane" [length]="filterClients?.length" [pageSize]="pageSize"
+            [pageSizeOptions]="[10, 20, 50, 100]"></mat-paginator>
+        <button mat-button class="approve-button" (click)="addEditForm(null)">
+            <span>הוספת אחראי</span>
+        </button>
+    </div>
+</div>
+
+<mtx-grid [data]="filteredDataTable" class="hidePagination" [showColumnMenuButton]="false" [columns]="columns"
+    [pageSize]="pageSize" [loading]="loading" [cellSelectable]="false">
+</mtx-grid>

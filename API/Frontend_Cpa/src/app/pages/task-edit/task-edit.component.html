@@ -1,0 +1,118 @@
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>{{taskDiscussion.subject}}</mat-card-title>
+        <mat-card-subtitle>נפתחה: {{taskDiscussion.createDate |
+            date:'M/d/yy, hh:mm'}}
+            {{taskDiscussion.openBuUser}}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        {{taskDiscussion.body}}
+    </mat-card-content>
+    <!-- <mat-card-actions>
+        <button mat-button>actionOne</button>
+        <button mat-button>actionTwo</button>
+    </mat-card-actions> -->
+</mat-card>
+
+<div class="scroller" style="height: 500px; background-color: aliceblue;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 20px;
+">
+    <div class="row">
+        <div class="row">
+            <div class="col-3">
+
+            </div>
+            <!-- <div class="col-1">
+                <button mat-button [disabled]="!file" (click)="onUpload()">שליחת
+                    קובץ</button>
+            </div> -->
+
+            <li *ngFor="let item of taskDiscussion?.files">
+                <!-- <button (click)="updateLinks(link.id)">{{ link.name }}</button> -->
+                <button mat-button>{{item.fileName}}</button>
+
+            </li>
+
+            <!-- <div class="col-4" >
+                <button  mat-button>{{item.fileName}}</button>
+            </div> -->
+        </div>
+        <div class="row">
+
+            <div class="col-11 mt-2">
+                <mat-card class="ms-4 mt-3" *ngFor="let item of taskDiscussion.discussion">
+                    <mat-card-header>
+                        <mat-card-title>{{item.userFullName}}</mat-card-title>
+                        <mat-card-subtitle>{{item.createDate |
+                            date:'M/d/yy, hh:mm'}}</mat-card-subtitle>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <p [innerHTML]="item.body"></p>
+
+                    </mat-card-content>
+                    <!-- <mat-card-actions>
+                        <button mat-button>actionOne</button>
+                        <button mat-button>actionTwo</button>
+                    </mat-card-actions> -->
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>
+
+<mat-card class="mt-2">
+    <mat-card-header>
+        <mat-card-title>תשובה</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <mat-progress-bar mode="determinate" [value]="progressbar"></mat-progress-bar>
+
+        <div class="row">
+            <div class="col-8">
+                <editor [(ngModel)]="comment" apiKey="1hcje04ajv9prqw2mfq2f8hngawa8awapgfjwg658qkcd3ih" [init]="{ 
+                        plugins: 'lists link image table code help wordcount',
+                        directionality : 'rtl',
+                        menubar:false,
+                        toolbar: true
+                         }">
+                </editor>
+                <!-- 
+                <mat-form-field>
+
+                    <input matInput [(ngModel)]="comment" placeholder="תשובה">
+                </mat-form-field> -->
+            </div>
+
+            <div class="col-4">
+                <mat-form-field appearance="outline">
+                    <mat-label
+                        *ngIf="file; else newFile">{{file.name}}</mat-label>
+                    <ng-template #newFile>
+                        <mat-label>בחירת קבצים</mat-label>
+                    </ng-template>
+                    <input matInput disabled>
+                    <button type="button" style="cursor: pointer;"
+                        mat-icon-button matSuffix
+                        (click)="fileInput.click()">
+                        <mat-icon>attach_file</mat-icon>
+                    </button>
+
+                    <button type="button" style="cursor: pointer;"
+                        mat-icon-button matSuffix
+                        (click)="resetSelectedFile()">
+                        <mat-icon>clear</mat-icon>
+                    </button>
+                    <input hidden #file (change)="onChange(file.files)" #fileInput
+                        type="file" multiple id="file" required>
+                </mat-form-field>
+            </div>
+            
+            <div class="col-md-2">
+                <button mat-button [disabled]="comment == '' || comment == null"
+                    (click)="addDiscussion()">שליחה</button>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

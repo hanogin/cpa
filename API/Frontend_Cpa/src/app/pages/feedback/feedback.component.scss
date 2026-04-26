@@ -1,0 +1,159 @@
+.feedback-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.emoji-box {
+    background-color: var(--hover-color);
+    border-radius: 50px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    width: 90%;
+    margin-bottom: 20px;
+}
+
+.emoji-box h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-family: unset;
+    margin-right: 45px;
+}
+
+.emoji {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding-right: 30px;
+}
+
+.emoji img {
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+
+}
+
+.emoji img.selected {
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.emoji-rating {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+    padding-right: 15px;
+    width: 100%;
+}
+
+.control-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 90%;
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+        padding-right: 0px !important;
+    }
+}
+
+::ng-deep .feedback-picker {
+    width: 150px !important;
+
+    .mat-mdc-form-field {
+        width: 150px;
+    }
+
+    /* .mat-mdc-form-field-subscript-wrapper {
+        height: 0px;
+    }*/
+}
+
+.control-line mat-form-field {
+    width: 30%;
+}
+
+.feedback-text-container {
+    position: relative;
+    width: 90%;
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+        padding: 0px
+    }
+}
+
+.feedback-textarea {
+    width: 100%;
+}
+
+.approve-button {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    width: 140px;
+    height: 30px;
+    font-size: 16px;
+    z-index: 100;
+}
+
+.feedback-title {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.feedback-title p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.half-smile-logo {
+    position: absolute;
+    left: 0vw;
+    bottom: 5vh;
+    z-index: -100;
+}
+
+.half-smile-logo img {
+    height: auto;
+    width: 35vw;
+}
+
+@media (max-width: 1800px) {
+
+    .half-smile-logo {
+        top: 90%;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .half-smile-logo {
+        top: 70%;
+    }
+
+    .emoji img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .emoji-rating {
+        gap: 10px;
+    }
+
+    .emoji-box h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+}

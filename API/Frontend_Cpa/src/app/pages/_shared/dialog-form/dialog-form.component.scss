@@ -1,0 +1,46 @@
+.modal-header {
+    padding-left: 16px;
+    padding-right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+    flex-grow: 1;
+    font-family: unset;
+}
+
+$large-size-button: 24px;
+$large-size-icon: 24px;
+
+
+button[mat-icon-button] {
+    &.close-button {
+        width: $large-size-button;
+        height: $large-size-button;
+        padding: 0;
+        display: flex;
+        margin-top: -20px;
+        align-items: center;
+        justify-content: center;
+
+        .mat-icon {
+            width: $large-size-icon;
+            height: $large-size-icon;
+            font-size: $large-size-icon;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        ::ng-deep svg {
+            width: $large-size-icon !important;
+            height: $large-size-icon !important;
+        }
+    }
+}

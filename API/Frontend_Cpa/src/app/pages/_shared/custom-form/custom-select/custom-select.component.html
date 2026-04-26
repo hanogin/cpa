@@ -1,0 +1,37 @@
+<mat-form-field appearance="outline">
+    <mat-label>{{label}}</mat-label>
+
+    <mtx-select
+        [searchable]="true" 
+        [items]="items"
+        bindLabel="label"
+        [multiple]="true"
+        [formControlName]="controlName"
+        [closeOnSelect]="false"
+        bindValue="value">
+        
+
+        <ng-template ng-multi-label-tmp let-items="items"
+            let-clear="clear">
+            <div *ngIf="formControl?.value.length == 1"
+                class="ng-values-list">
+                <span class="ng-value" *ngFor="let item of items ">
+                    <span class="ng-value-label">{{item.name}}</span>
+                    <span class="ng-value-icon right" (click)="clear(item)">×</span>
+                </span>
+            </div>
+            <div *ngIf="formControl?.value.length > 1"
+                class="ng-summary-list">
+                <div class="ng-value">
+                    <span class="ng-value-label">{{ formControl?.value.length }} נבחרו</span>
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+          <input id="item-{{index}}" type="checkbox"  [(ngModel)]="item$.selected" [ngModelOptions]="{ standalone : true }"/> {{item.name}}
+      </ng-template>
+      
+
+    </mtx-select>
+</mat-form-field>

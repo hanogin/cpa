@@ -1,0 +1,12 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<g id="Action / bookmark border">
+<mask id="mask0_114_963" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="3" y="2" width="10" height="12">
+<g id="Icon Mask">
+<path id="Round" fill-rule="evenodd" clip-rule="evenodd" d="M4.66683 2H11.3335C12.0668 2 12.6668 2.6 12.6668 3.33333V14L8.00016 12L3.3335 14V3.33333C3.3335 2.6 3.9335 2 4.66683 2ZM8.00016 10.5467L11.3335 12V4C11.3335 3.63333 11.0335 3.33333 10.6668 3.33333H5.3335C4.96683 3.33333 4.66683 3.63333 4.66683 4V12L8.00016 10.5467Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_114_963)">
+<rect id="Color Fill" width="16" height="16"/>
+</g>
+</g>
+</svg>

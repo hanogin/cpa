@@ -1,0 +1,86 @@
+.attendance-card {
+    background-color: var(--primary-color-200);
+    border-radius: 50px;
+    box-shadow: none;
+    padding: 30px;
+}
+
+
+.row-container {
+    display: grid;
+    grid-template-columns: 10fr 2fr;
+    align-items: center;
+}
+
+.container-item {
+    flex: 1;
+    height: -webkit-fill-available;
+    margin-right: 20px;
+}
+
+$large-size-button: 70px;
+$large-size-icon: 48px;
+
+.attendance-button {
+    width: $large-size-button;
+    height: $large-size-button;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    justify-content: center;
+
+    .mat-icon {
+        width: $large-size-icon;
+        height: $large-size-icon;
+        font-size: $large-size-icon;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    ::ng-deep svg {
+        width: $large-size-icon !important;
+        height: $large-size-icon !important;
+    }
+}
+
+.attendance-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.attendance-select-field {
+    ::ng-deep .ng-clear-wrapper {
+        margin: 5px;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    ::ng-deep .ng-clear {
+        width: 100%;
+        height: 100%;
+        background-image: url('../../../assets/cancel_rounded.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        color: transparent;
+    }
+
+    ::ng-deep .ng-clear-wrapper:hover .ng-clear {
+        color: transparent !important;
+    }
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+        padding-right: 0px !important;
+    }
+}
+
+.filter-pane {
+    border: 1px solid var(--active-border-color);
+    border-radius: 50px;
+    padding: 50px 30px 30px 30px;
+    margin-bottom: 20px;
+}

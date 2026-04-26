@@ -1,0 +1,129 @@
+@use '@angular/material' as mat;
+@use '@ng-matero/extensions' as mtx;
+
+// Define the default theme. 
+$_primary: mat.define-palette(mat.$indigo-palette);
+$_accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+// $_theme: mat.define-light-theme($_primary, $_accent);
+
+$_theme: mat.define-light-theme((color: (primary: $_primary,
+                accent: $_accent,
+            ),
+            density: 0,
+        ));
+
+
+@include mat.core();
+// @include mat.legacy-core();
+
+// @include mat.all-legacy-component-typographies();
+
+// @include mat.all-component-themes($_theme);
+// @include mat.all-legacy-component-themes($_theme);
+
+@include mtx.all-component-themes($_theme);
+
+// @include mtx.all-experimental-component-themes($_theme);
+
+.mtx-grid {
+    .success {
+        background-color: #d1e7dd;
+    }
+
+    .danger {
+        background-color: #f8d7da;
+    }
+
+    .warning {
+        background-color: #fff3cd;
+    }
+
+    .pointer {
+        cursor: pointer;
+    }
+
+}
+
+.mtx-grid .mat-sort-header-icon {
+    display: none;
+}
+
+.mtx-calendar .mtx-calendar-header-time {
+    display: flex;
+    flex-direction: row-reverse;
+    direction: initial;
+    text-align: right;
+}
+
+.mtx-calendar .mtx-time-input-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    direction: initial;
+    text-align: right;
+}
+
+.scrolled-row {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+}
+
+.contatiner-item {
+    margin: 5px;
+    min-width: fit-content;
+}
+
+mtx-grid.mtx-grid {
+    border: none;
+}
+
+mtx-grid.sticky-header {
+    max-height: 800px;
+
+    .mat-mdc-header-row {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    @media (max-width: 1800px) {
+        max-height: 500px;
+    }
+}
+
+.mtx-grid .mat-mdc-table .mat-mdc-header-row {
+    background-color: var(--accent-color-200);
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: bold;
+    background-image: none !important;
+}
+
+.mtx-grid .mat-mdc-table .mat-mdc-header-row .mat-mdc-header-cell {
+    border-bottom: none;
+    padding: 15px;
+}
+
+.mtx-grid .mat-mdc-table .mat-mdc-header-row:first-child .mat-mdc-header-cell:first-child {
+    border-top-right-radius: 100px;
+    border-bottom-right-radius: 100px;
+}
+
+.mtx-grid .mat-mdc-table .mat-mdc-header-row:first-child .mat-mdc-header-cell:last-child {
+    border-top-left-radius: 100px;
+    border-bottom-left-radius: 100px;
+}
+
+.ng-dropdown-panel.ng-select-bottom {
+    min-width: fit-content !important;
+}
+
+.ng-arrow {
+    border-color: black transparent transparent transparent !important;
+}
+
+.ng-select-opened .ng-arrow {
+    border-color: transparent transparent black transparent !important;
+}
